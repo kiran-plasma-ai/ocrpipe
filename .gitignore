@@ -27,3 +27,6 @@ tests/test_corrupt.py
 tests/test_oracle.py
 tests/test_oracle_corrector.py
 tests/test_vision.py
+
+# Local sample downloads
+samples/local/

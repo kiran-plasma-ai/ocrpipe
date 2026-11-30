@@ -1,7 +1,8 @@
 # Sample attribution
 
-The files in this directory are public-domain excerpts. They are included to
-exercise the pipeline; no additional rights are claimed over the scans.
+The sample documents are public-domain sources. They are not distributed in
+this repository; `samples/fetch.sh` downloads the source files and extracts
+the page ranges below. No additional rights are claimed over the scans.
 
 ## hu_1872_philologiai_kozlony_pp17-19.pdf
 
@@ -11,7 +12,7 @@ exercise the pipeline; no additional rights are claimed over the scans.
   `PhK_2_1872.pdf`.
 - Rights: public domain mark 1.0,
   <https://creativecommons.org/publicdomain/mark/1.0/>.
-- Change: pages 30-32 of the source PDF (printed pages 17-19) extracted and
+- Fetch: pages 30-32 of the source PDF (printed pages 17-19) extracted and
   joined into a three-page PDF. No image retouching.
 
 ## hu_1906_vari_classica_philologia_pp13-15.pdf
@@ -24,7 +25,7 @@ exercise the pipeline; no additional rights are claimed over the scans.
 - Rights: public domain mark 1.0,
   <https://creativecommons.org/publicdomain/mark/1.0/>. Vári Rezső died in
   1940.
-- Change: pages 20-22 of the source PDF (printed pages XIII-XV) extracted and
+- Fetch: pages 20-22 of the source PDF (printed pages XIII-XV) extracted and
   joined into a three-page PDF. No image retouching.
 
 ## hu_1900_koszenbanya_cover.pdf
@@ -35,7 +36,7 @@ exercise the pipeline; no additional rights are claimed over the scans.
   <https://archive.org/details/koszenbanya-1900-a>, file `Koszenbanya 1900A.pdf`.
 - Rights: public domain mark 1.0,
   <https://creativecommons.org/publicdomain/mark/1.0/>.
-- Change: pages 1-2 extracted into a two-page PDF. No image retouching.
+- Fetch: pages 1-2 extracted into a two-page PDF. No image retouching.
 
 ## hu_1907_ady_endre_form.jpg
 
@@ -44,7 +45,7 @@ exercise the pipeline; no additional rights are claimed over the scans.
   <https://commons.wikimedia.org/wiki/File:Ady_Endre_felv%C3%A9teli_k%C3%A9relme_a_szabadk%C5%91m%C5%B1vess%C3%A9gbe,_1._oldal.jpg>.
 - Rights: public domain. Ady Endre died in 1919; the scan is a faithful
   reproduction of a public-domain document.
-- Change: none; the JPEG is copied as published by Commons.
+- Fetch: the JPEG is copied as published by Commons.
 
 ## Notes
 

@@ -39,16 +39,27 @@ and rejected, is in [HISTORY.md](HISTORY.md).
 - [Poppler](https://poppler.freedesktop.org/) (`pdftoppm`, `pdfinfo`) for PDF
   rendering.
 - `hunspell` and a Hungarian dictionary (`hunspell-hu`) for the accent gate.
-- A local OpenAI-compatible vision model server for the default backend. Any
-  llama.cpp build with multimodal support will do; download the OCR model from
-  its publisher and read its license.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) with multimodal support,
+  for the local model server.
+- The default model: **Surya OCR 2.5 GGUF** from
+  [datalab-to/surya-ocr-2.5-gguf](https://huggingface.co/datalab-to/surya-ocr-2.5-gguf)
+  (OpenRAIL license). The weights are downloaded by `scripts/fetch-surya.sh`;
+  they are not bundled.
 - Optional: the `lit` CLI (`liteparse`) for the OCRia-nano and Tesseract
   backends. Tesseract needs the `hun` language pack.
 
 ## Install
 
+System packages (Debian/Ubuntu names):
+
 ```sh
-python -m venv .venv
+sudo apt-get install -y python3-venv poppler-utils hunspell hunspell-hu
+```
+
+Python package:
+
+```sh
+python3 -m venv .venv
 . .venv/bin/activate
 pip install -e .
 ```
@@ -60,18 +71,42 @@ pip install -e ".[test]"
 pytest
 ```
 
-## Serve a model
-
-The default backend speaks the OpenAI chat-completions API on
-`http://127.0.0.1:8892/v1` and expects a multimodal model. A llama.cpp server
-looks like this:
+Get the model weights (about 850 MB, into `models/surya/`, git-ignored):
 
 ```sh
-llama-server \
-  -m /path/to/ocr-model.gguf \
-  --mmproj /path/to/ocr-model-mmproj.gguf \
-  -ngl 99 --jinja -c 24576 -fa on \
-  --host 127.0.0.1 --port 8892
+./scripts/fetch-surya.sh
+```
+
+Build llama.cpp. Any recent build with multimodal support works; a CPU build
+needs no flags, a GPU build adds `-DGGML_VULKAN=ON` (AMD/Intel) or
+`-DGGML_CUDA=ON` (NVIDIA):
+
+```sh
+git clone https://github.com/ggml-org/llama.cpp ~/src/llama.cpp
+cmake -S ~/src/llama.cpp -B ~/src/llama.cpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build ~/src/llama.cpp/build -j
+export LLAMA_SERVER=~/src/llama.cpp/build/bin/llama-server
+```
+
+Prebuilt binaries are published on the llama.cpp releases page. Put
+`llama-server` on `PATH` or point `LLAMA_SERVER` at it.
+
+## Serve the model
+
+The default backend speaks the OpenAI chat-completions API on
+`http://127.0.0.1:8892/v1`. Start it in its own terminal:
+
+```sh
+./scripts/serve-surya.sh
+```
+
+On a CPU-only machine use `NGL=0 ./scripts/serve-surya.sh`. The script accepts
+`LLAMA_SERVER`, `LLAMA_LIB_DIR`, `SURYA_MODEL_DIR`, `PORT`, `NGL` and `CTX`.
+Use `LLAMA_LIB_DIR` when your llama.cpp install keeps its shared libraries
+outside the server binary's runpath. Check readiness with:
+
+```sh
+curl -sf http://127.0.0.1:8892/health
 ```
 
 Point the client elsewhere with `--surya-url` or `OCRPIPE_SURYA_URL`. The
@@ -80,16 +115,22 @@ silently falling back to another engine.
 
 ## Quickstart
 
-Four sample documents live in [`samples/`](samples/README.md). They are public
-domain and small enough to keep in the repository.
+The sample scans are not stored in the repository. Fetch them into
+`samples/local/` first (about 40 MB of source downloads):
+
+```sh
+./samples/fetch.sh
+```
+
+Then run the stages:
 
 ```sh
 # 1. OCR + guards -> out/sample.md + out/sample.flags.json
-python -m ocrpipe.cli samples/hu_1906_vari_classica_philologia_pp13-15.pdf \
+python -m ocrpipe.cli samples/local/hu_1906_vari_classica_philologia_pp13-15.pdf \
     --out out/sample
 
 # 2. crops for every flag, low-confidence cluster, and margin band
-python -m ocrpipe.regions samples/hu_1906_vari_classica_philologia_pp13-15.pdf \
+python -m ocrpipe.regions samples/local/hu_1906_vari_classica_philologia_pp13-15.pdf \
     --flags out/sample.flags.json --out out/crops
 
 # 3. a reader fills in answers.json, then merge them back
@@ -166,9 +207,11 @@ OCR engine to produce the ground truth you then score that engine against.
 ## Samples and licenses
 
 The code is MIT licensed; see [`LICENSE`](LICENSE). The sample documents are
-public domain excerpts with source links in
-[`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md). Model weights, hunspell
-dictionaries, and Poppler are not bundled and keep their own licenses.
+public-domain sources, not bundled files; [`samples/fetch.sh`](samples/fetch.sh)
+downloads them and [`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md) records
+the source URLs and page ranges. The Surya model weights are published by
+Datalab under the OpenRAIL license and are downloaded separately. Hunspell
+dictionaries and Poppler are not bundled and keep their own licenses.
 
 ## Contributing
 
