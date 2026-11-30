@@ -3,6 +3,20 @@
 Uses a stub model/tokenizer so the guard logic is testable without weights.
 """
 from __future__ import annotations
+import contextlib
+import sys
+import types
+
+# The acceptance guard does not need the training stack. When torch is not
+# installed, give `correct_lines` a minimal stand-in so these stub-model tests
+# still exercise the guard instead of failing at the import.
+try:
+    import torch  # noqa: F401
+except ModuleNotFoundError:
+    sys.modules.setdefault(
+        "torch", types.SimpleNamespace(no_grad=lambda: contextlib.nullcontext())
+    )
+
 from ocrpipe.correct import (
     CorrectResult,
     _guard_violation,

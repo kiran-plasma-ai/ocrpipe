@@ -12,7 +12,7 @@ from pathlib import Path
 from ocrpipe.cli import lit_cmd, parse_models, require_backend
 
 LIT_MODELS = """\
-ocria-nano@1.0.0  59.9 MB  /home/u/.cache/liteparse/models/ocria-nano
+ocria-nano@1.0.0  59.9 MB  ~/.cache/liteparse/models/ocria-nano
 """
 
 
