@@ -30,6 +30,9 @@ Three stages, each with a narrow contract:
 The vision stage is deliberately not automatic. It is a review surface with a
 strict merge contract, not a second OCR pass.
 
+The engineering history, including the models and approaches that were tried
+and rejected, is in [HISTORY.md](HISTORY.md).
+
 ## Requirements
 
 - Python 3.10 or newer.
