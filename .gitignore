@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local model weights and generated output
+models/
+out/
+crops/
+*.flags.json
+
+# Private working material (not part of the published repository)
+AGENTS.md
+.agents/
+experiments/
+slices/
+
+# Tests that require a private historical-document corpus
+tests/test_corrupt.py
+tests/test_oracle.py
+tests/test_oracle_corrector.py
+tests/test_vision.py
