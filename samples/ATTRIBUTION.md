@@ -14,15 +14,17 @@ exercise the pipeline; no additional rights are claimed over the scans.
 - Change: pages 30-32 of the source PDF (printed pages 17-19) extracted and
   joined into a three-page PDF. No image retouching.
 
-## hu_1968_foldtani_kozlony_pp112-114.pdf
+## hu_1906_vari_classica_philologia_pp13-15.pdf
 
-- Title: *Földtani Közlöny*, volume 99, issue 1 (1968), pages 112-114.
-- Source: Wikimedia Commons,
-  <https://commons.wikimedia.org/wiki/File:F%C3%B6ldtani_k%C3%B6zl%C3%B6ny_(IA_foldtanikozlony9910magy).pdf>,
-  originally from Internet Archive item `foldtanikozlony9910magy`.
-- Rights: public domain,
-  <https://creativecommons.org/publicdomain/mark/1.0/>.
-- Change: pages 120-122 of the source PDF (printed pages 112-114) extracted and
+- Title: Vári Rezső, *A classica-philologia encyclopaediája* (1906), pages
+  13-15.
+- Source: Internet Archive item `Vari_A_classica-philologia_1906`,
+  <https://archive.org/details/Vari_A_classica-philologia_1906>, file
+  `Vari_A_classica-philologia_encyclopaediaja_1906.pdf`.
+- Rights: public domain mark 1.0,
+  <https://creativecommons.org/publicdomain/mark/1.0/>. Vári Rezső died in
+  1940.
+- Change: pages 20-22 of the source PDF (printed pages XIII-XV) extracted and
   joined into a three-page PDF. No image retouching.
 
 ## hu_1900_koszenbanya_cover.pdf

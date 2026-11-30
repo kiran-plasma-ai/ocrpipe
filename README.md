@@ -82,11 +82,11 @@ domain and small enough to keep in the repository.
 
 ```sh
 # 1. OCR + guards -> out/sample.md + out/sample.flags.json
-python -m ocrpipe.cli samples/hu_1968_foldtani_kozlony_pp112-114.pdf \
+python -m ocrpipe.cli samples/hu_1906_vari_classica_philologia_pp13-15.pdf \
     --out out/sample
 
 # 2. crops for every flag, low-confidence cluster, and margin band
-python -m ocrpipe.regions samples/hu_1968_foldtani_kozlony_pp112-114.pdf \
+python -m ocrpipe.regions samples/hu_1906_vari_classica_philologia_pp13-15.pdf \
     --flags out/sample.flags.json --out out/crops
 
 # 3. a reader fills in answers.json, then merge them back
