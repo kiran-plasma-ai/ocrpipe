@@ -30,5 +30,9 @@ No transcript is bundled. A verified transcript has to be written or checked
 against the image, and that is the point of the review stage. If you add one,
 keep it next to the sample and describe how it was verified.
 
+Generated reference outputs for all four samples are in
+[`reference/`](reference/README.md). They are the unedited default-pipeline
+output, useful as a baseline and a regression fixture, not as ground truth.
+
 `fetch.sh` writes to `samples/local/`, which is ignored by git. Source and
 license details are in [ATTRIBUTION.md](ATTRIBUTION.md).

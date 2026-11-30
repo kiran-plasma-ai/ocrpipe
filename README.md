@@ -122,6 +122,11 @@ The sample scans are not stored in the repository. Fetch them into
 ./samples/fetch.sh
 ```
 
+Generated reference outputs for the same files are in
+[`samples/reference/`](samples/reference/README.md). They are the unedited
+default-pipeline output, useful as a baseline and a regression fixture, not as
+verified transcripts.
+
 Then run the stages:
 
 ```sh
